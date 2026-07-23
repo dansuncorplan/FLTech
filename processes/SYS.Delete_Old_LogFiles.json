@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"SYS.Delete_Old_LogFiles",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"SYS.Delete_Old_LogFiles.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"P1",
+			"Prompt":"",
+			"Value":0,
+			"Type":"Numeric"
+		}
+	],
+	"Variables":[]
+}

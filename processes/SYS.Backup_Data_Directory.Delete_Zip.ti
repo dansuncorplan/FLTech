@@ -1,0 +1,53 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#-----------------------------------------------------
+#Process to backup data directory 
+#-----------------------------------------------------
+cError = '';
+
+ServerTime = NewDateFormatter('' , 'Etc/UTC' , 'serial' , 'full' , 'datetime' ); NZTime = NewDateFormatter( '' , 'Pacific/Auckland' , 'serial' , 'full' , 'datetime' );
+sTimeNowNZ = FormatDate( NOW() , 'yyyyMMddHHmmss' , NZTime ); 
+nTimeNowNZ = ParseDate( sTimeNowNZ , 'yyyyMMddHHmmss' , ServerTime );
+sDateNowNZ=Date( nTimeNowNZ,1 );
+sUpdateDate=FormatDate( nTimeNowNZ , 'HH:mm:ss dd/MM/yyyy' );
+
+ 
+#7 Zip location 
+sExec = 's:\prod\YOBD\7-Zip\7z.exe';
+
+#Directory for Backups to be saved to 
+sBackupDir = CellGetS( 'zSysInfo' , 'Backup Directory', 'ThisEnvironment' );
+sEnvironment=CellGetS( 'zSysInfo', 'TM1 Environment', 'ThisEnvironment'  );
+sTM1Server=CellGetS( 'zSysInfo', 'TM1 Server', 'ThisEnvironment'  );
+
+
+# Build and run PowerShell command
+sScriptPath = 's:\prod\YOBD\PS_Scripts\Cleanup_OldBackups.ps1';
+sCommand = 'Powershell.exe -ExecutionPolicy Bypass -File "' | sScriptPath | '"';
+
+DatasourceASCIIQuoteCharacter = '';
+
+ASCIIOutput( '../Output/TEMP.BackupCommand_Del_Old.txt', sCommand );
+
+# Execute and wait for completion
+ExecuteCommand(sCommand, 1);
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+If( cError @<> '' );
+  ItemReject( cError );
+Endif;
+#endregion

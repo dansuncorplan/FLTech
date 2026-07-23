@@ -1,0 +1,22 @@
+#region Prolog
+
+# Do not wait for the command to finish executing, to minimise risk of hanging and locking
+nWait = 0;
+
+# Delete log files more the 60 days old
+
+sFolder = GetProcessErrorFileDirectory;
+nDays = 60;
+
+# Powershell command to be executed
+sCommand = 'Powershell Get-ChildItem -Recurse -Path ';
+sCommand = sCommand | '''' | sFolder | '''';
+sCommand = sCommand | ' -File | Where{ $_.LastWriteTime -lt (get-date).AddDays( 0 - ';
+sCommand = sCommand | NumberToString( nDays );
+sCommand = sCommand | ' ) } | Remove-Item -Force';
+
+# Run the PowerShell command
+ExecuteCommand( sCommand, nWait );
+
+
+#endregion

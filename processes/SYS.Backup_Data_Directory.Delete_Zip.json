@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"SYS.Backup_Data_Directory.Delete_Zip",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"SYS.Backup_Data_Directory.Delete_Zip.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pContinue",
+			"Prompt":"",
+			"Value":"Yes",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}
